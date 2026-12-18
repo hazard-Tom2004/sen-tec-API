@@ -1,0 +1,18 @@
+info:
+  name: Admin_Tip_Delete
+  type: http
+  seq: 40
+
+http:
+  method: DELETE
+  url: "{{sent_tec}}/admin/tips/{{tip_id}}"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

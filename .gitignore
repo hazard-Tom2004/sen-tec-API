@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+src/generated
+content/media
+audio/
+tests/
+
+vitest.config.mts
+BREVO_EMAIL_SETUP.md

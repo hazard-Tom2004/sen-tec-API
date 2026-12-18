@@ -1,0 +1,24 @@
+info:
+  name: Children_List
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{sent_tec}}/children"
+  body:
+    type: json
+    data: |-
+      {
+        "userId":"19ac4fdd-251b-4bc2-b66d-a1c8b8467453"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

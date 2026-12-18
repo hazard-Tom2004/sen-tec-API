@@ -1,0 +1,24 @@
+info:
+  name: Admin_Board_Update
+  type: http
+  seq: 33
+
+http:
+  method: PATCH
+  url: "{{sent_tec}}/admin/boards/{{board_id}}"
+  body:
+    type: json
+    data: |-
+      {
+        "isActive": true
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

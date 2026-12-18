@@ -1,0 +1,21 @@
+import { Router } from 'express';
+import { requireAuth } from '../../middleware/auth';
+import { progressRouter } from '../progress/progress.routes';
+import { childRoutinesRouter } from '../routines/routines.routes';
+import { settingsRouter } from '../settings/settings.routes';
+import { personalCardsRouter } from '../personal-cards/personal-cards.routes';
+import { catalogRouter } from '../catalog/catalog.routes';
+import { createChildController, deleteChildController, getChildController, listChildrenController, updateChildController } from './children.controller';
+
+export const childrenRouter = Router();
+childrenRouter.use(requireAuth);
+childrenRouter.get('/', listChildrenController);
+childrenRouter.post('/', createChildController);
+childrenRouter.get('/:id', getChildController);
+childrenRouter.patch('/:id', updateChildController);
+childrenRouter.delete('/:id', deleteChildController);
+childrenRouter.use('/:childId/settings', settingsRouter);
+childrenRouter.use('/:childId/routines', childRoutinesRouter);
+childrenRouter.use('/:childId/progress', progressRouter);
+childrenRouter.use('/:childId/personal-cards', personalCardsRouter);
+childrenRouter.use('/:childId/catalog', catalogRouter);

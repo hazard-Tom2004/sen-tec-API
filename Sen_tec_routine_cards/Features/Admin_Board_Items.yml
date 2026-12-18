@@ -1,0 +1,26 @@
+info:
+  name: Admin_Board_Items
+  type: http
+  seq: 36
+
+http:
+  method: PUT
+  url: "{{sent_tec}}/admin/boards/{{board_id}}/items"
+  body:
+    type: json
+    data: |-
+      {
+        "cardIds": [
+          "{{card_id}}"
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

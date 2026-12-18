@@ -1,0 +1,25 @@
+info:
+  name: Admin_Group_Translation
+  type: http
+  seq: 30
+
+http:
+  method: PUT
+  url: "{{sent_tec}}/admin/groups/{{group_id}}/translations/ro"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "",
+        "verified": false
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

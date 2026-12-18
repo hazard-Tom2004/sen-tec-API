@@ -1,0 +1,24 @@
+info:
+  name: Personal_Card_Update
+  type: http
+  seq: 20
+
+http:
+  method: PUT
+  url: "{{sent_tec}}/children/{{child_id}}/personal-cards/mummy"
+  body:
+    type: json
+    data: |-
+      {
+        "imagePublicId": "sen/family/{{child_id}}/mummy-image"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

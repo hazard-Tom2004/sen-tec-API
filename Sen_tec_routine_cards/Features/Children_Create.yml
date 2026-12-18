@@ -1,0 +1,25 @@
+info:
+  name: Children_Create
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{sent_tec}}/children"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Ada",
+        "ageBand": "THREE_TO_FOUR"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

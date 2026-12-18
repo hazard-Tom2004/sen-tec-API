@@ -1,0 +1,44 @@
+name: sen_tec
+variables:
+  - name: sent_tec
+    value: http://localhost:4000/api/v1
+    description: ""
+  - name: access_token
+    value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJyb2xlIjoiUEFSRU5UIiwiaWF0IjoxNzk3NDY0MTUxLCJleHAiOjE3OTc0NjUwNTEsInN1YiI6IjE5YWM0ZmRkLTI1MWItNGJjMi1iNjZkLWExYzhiODQ2NzQ1MyJ9.YrKDuDewDHWbSrvar5TMhmVdQvgOY4JwKly4plrG2wU
+    description: Paste the current access token returned by login or registration.
+  - name: refresh_token
+    value: Zj8LR40H2UNYiisW1tqOhNkntCOu5fghAoHo0Dkvich9cbGCuD_sXhTOJGJCjhOE
+    description: Paste the latest refresh token returned by login or rotation.
+  - name: email
+    value: timmiejae542@gmail.com
+    description: Test account email address.
+  - name: password
+    value: Test123456#
+    description: Test account password.
+  - name: reset_token
+    value: ""
+    description: Token received through the password reset email.
+  - name: new_password
+    value: ""
+    description: New password for the reset request.
+  - name: child_id
+    value: ""
+    description: Child profile ID for child-scoped requests.
+  - name: routine_id
+    value: ""
+    description: Child-owned routine ID.
+  - name: template_id
+    value: ""
+    description: Ready-made routine template ID.
+  - name: card_id
+    value: ""
+    description: Word card ID.
+  - name: group_id
+    value: ""
+    description: Card group ID.
+  - name: board_id
+    value: ""
+    description: Board ID.
+  - name: tip_id
+    value: ""
+    description: Parent tip ID.

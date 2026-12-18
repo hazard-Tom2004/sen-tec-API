@@ -1,0 +1,18 @@
+info:
+  name: Personal_Card_Delete
+  type: http
+  seq: 21
+
+http:
+  method: DELETE
+  url: "{{sent_tec}}/children/{{child_id}}/personal-cards/mummy"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

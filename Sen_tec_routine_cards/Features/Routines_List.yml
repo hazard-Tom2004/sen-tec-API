@@ -1,0 +1,18 @@
+info:
+  name: Routines_List
+  type: http
+  seq: 10
+
+http:
+  method: GET
+  url: "{{sent_tec}}/children/{{child_id}}/routines"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

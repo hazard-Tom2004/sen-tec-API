@@ -1,0 +1,18 @@
+info:
+  name: Routine_Copy_Template
+  type: http
+  seq: 14
+
+http:
+  method: POST
+  url: "{{sent_tec}}/children/{{child_id}}/routines/from-template/{{template_id}}"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,26 @@
+info:
+  name: Catalog_Get
+  type: http
+  seq: 9
+
+http:
+  method: GET
+  url: "{{sent_tec}}/children/{{child_id}}/catalog"
+  body:
+    type: json
+    data: |-
+      {
+        "parentId": "19ac4fdd-251b-4bc2-b66d-a1c8b8467453", 
+        "childId": "0c14a315-0044-47b8-9b73-5c223511d9ee",
+        "language": "english"
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,379 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  PARENT
+  ADMIN
+}
+
+enum AgeBand {
+  UNDER_3
+  THREE_TO_FOUR
+  FIVE_TO_SIX
+  SEVEN_PLUS
+}
+
+enum ColourTheme {
+  SOFT
+  HIGH_CONTRAST
+  MONOCHROME
+  DARK
+}
+
+enum ButtonSize {
+  MEDIUM
+  LARGE
+  EXTRA_LARGE
+}
+
+enum Pace {
+  SLOW
+  NORMAL
+}
+
+enum ProgressEventType {
+  CARD_USED
+  ROUTINE_STARTED
+  ROUTINE_COMPLETED
+}
+
+enum LanguageDirection {
+  LTR
+  RTL
+}
+
+enum LanguageScript {
+  Latn
+  Guru
+  Arab
+}
+
+enum CardKind {
+  WORD
+  PHRASE
+}
+
+enum SignStatus {
+  PENDING_LICENCE
+  APPROVED
+}
+
+model Language {
+  code       String            @id
+  name       String
+  nativeName String
+  direction  LanguageDirection @default(LTR)
+  script     LanguageScript    @default(Latn)
+  enabled    Boolean           @default(true)
+  createdAt  DateTime          @default(now())
+
+  users            User[]
+  cardTranslations CardTranslation[]
+  groupTranslations GroupTranslation[]
+  tipTranslations  TipTranslation[]
+  boardTranslations BoardTranslation[]
+
+  @@index([enabled])
+}
+
+model User {
+  id                  String   @id @default(uuid())
+  email               String   @unique
+  passwordHash        String
+  language            String
+  role                Role     @default(PARENT)
+  failedLoginAttempts Int      @default(0)
+  lockedUntil         DateTime?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  preferredLanguage Language      @relation(fields: [language], references: [code])
+  children          Child[]
+  refreshTokens     RefreshToken[]
+  resetTokens       PasswordResetToken[]
+
+  @@index([language])
+}
+
+model RefreshToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  familyId  String
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([familyId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(uuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Child {
+  id        String   @id @default(uuid())
+  parentId  String
+  name      String
+  ageBand   AgeBand
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  parent   User                  @relation(fields: [parentId], references: [id], onDelete: Cascade)
+  settings SensorySettings?
+  routines Routine[]
+  events   ProgressEvent[]
+  cardOverrides ChildCardOverride[]
+
+  @@index([parentId])
+  @@index([ageBand])
+}
+
+model SensorySettings {
+  childId          String      @id
+  soundEnabled     Boolean     @default(true)
+  soundVolume      Int         @default(50)
+  animationEnabled Boolean     @default(false)
+  colourTheme      ColourTheme @default(SOFT)
+  buttonSize       ButtonSize  @default(LARGE)
+  pace             Pace        @default(SLOW)
+  updatedAt        DateTime    @updatedAt
+  child            Child       @relation(fields: [childId], references: [id], onDelete: Cascade)
+}
+
+model CardGroup {
+  id        String @id @default(uuid())
+  key       String @unique
+  sortOrder Int    @default(0)
+
+  cards        WordCard[]
+  translations GroupTranslation[]
+
+  @@index([sortOrder])
+}
+
+model GroupTranslation {
+  groupId  String
+  language String
+  name     String
+  group    CardGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  lang     Language  @relation(fields: [language], references: [code], onDelete: Cascade)
+
+  @@id([groupId, language])
+  @@index([language])
+}
+
+model WordCard {
+  id                 String              @id @default(uuid())
+  key                String              @unique
+  groupId            String
+  sortOrder          Int                 @default(0)
+  kind               CardKind            @default(WORD)
+  personalisable     Boolean             @default(false)
+  embeddedContentKey String?
+  imagePublicId      String?
+  imageVersion       Int?
+  isActive           Boolean             @default(true)
+  signStatus         SignStatus          @default(PENDING_LICENCE)
+  signPublicId       String?
+  signVersion        Int?
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+
+  group        CardGroup            @relation(fields: [groupId], references: [id], onDelete: Restrict)
+  translations CardTranslation[]
+  events       ProgressEvent[]
+  boardItems   BoardItem[]
+  starterBoards Board[]
+  overrides    ChildCardOverride[]
+
+  @@index([groupId])
+  @@index([isActive, sortOrder])
+  @@index([imagePublicId])
+  @@index([kind])
+  @@index([personalisable])
+  @@index([embeddedContentKey])
+  @@index([signStatus])
+}
+
+model CardTranslation {
+  cardId        String
+  language      String
+  text          String
+  audioPublicId String?
+  audioVersion  Int?
+  verified      Boolean  @default(false)
+  reviewer      String?
+  updatedAt     DateTime @updatedAt
+  card          WordCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+  lang          Language @relation(fields: [language], references: [code], onDelete: Cascade)
+
+  @@id([cardId, language])
+  @@index([language, verified])
+}
+
+model RoutineActivity {
+  id            String   @id @default(uuid())
+  key           String   @unique
+  title         String   @db.VarChar(40)
+  imagePublicId String?
+  imageVersion  Int?
+  sortOrder     Int      @default(0)
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  steps         RoutineStep[]
+
+  @@index([isActive, sortOrder])
+  @@index([imagePublicId])
+}
+
+model Routine {
+  id         String   @id @default(uuid())
+  childId    String?
+  title      String   @db.VarChar(60)
+  daysOfWeek Int[]    @default([0, 1, 2, 3, 4, 5, 6])
+  isActive   Boolean  @default(true)
+  templateKey String? @unique
+  ageBands   AgeBand[] @default([])
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  child  Child?          @relation(fields: [childId], references: [id], onDelete: Cascade)
+  steps  RoutineStep[]
+  events ProgressEvent[]
+
+  @@index([childId, isActive])
+  @@index([ageBands], type: Gin)
+  @@index([isActive, templateKey])
+}
+
+model RoutineStep {
+  id         String @id @default(uuid())
+  routineId  String
+  position   Int
+  title      String @db.VarChar(40)
+  activityId String?
+
+  routine  Routine         @relation(fields: [routineId], references: [id], onDelete: Cascade)
+  activity RoutineActivity? @relation(fields: [activityId], references: [id], onDelete: SetNull)
+
+  @@unique([routineId, position])
+  @@index([activityId])
+  @@index([routineId])
+}
+
+model ChildCardOverride {
+  childId       String
+  cardId        String
+  imagePublicId String?
+  imageVersion  Int?
+  audioPublicId String?
+  audioVersion  Int?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  child         Child    @relation(fields: [childId], references: [id], onDelete: Cascade)
+  card          WordCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@id([childId, cardId])
+  @@index([cardId])
+}
+
+model ProgressEvent {
+  id         String            @id @default(uuid())
+  childId    String
+  type       ProgressEventType
+  cardId     String?
+  routineId  String?
+  occurredAt DateTime
+  child      Child             @relation(fields: [childId], references: [id], onDelete: Cascade)
+  card       WordCard?         @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  routine    Routine?          @relation(fields: [routineId], references: [id], onDelete: SetNull)
+
+  @@index([childId, occurredAt])
+  @@index([routineId])
+  @@index([cardId])
+  @@index([occurredAt])
+}
+
+model ParentTip {
+  id           String           @id @default(uuid())
+  key          String           @unique
+  createdAt    DateTime         @default(now())
+  translations TipTranslation[]
+}
+
+model TipTranslation {
+  tipId     String
+  language  String
+  title     String
+  body      String
+  verified  Boolean  @default(false)
+  reviewer  String?
+  updatedAt DateTime @updatedAt
+  tip       ParentTip @relation(fields: [tipId], references: [id], onDelete: Cascade)
+  lang      Language  @relation(fields: [language], references: [code], onDelete: Cascade)
+
+  @@id([tipId, language])
+  @@index([language, verified])
+}
+
+model Board {
+  id            String              @id @default(uuid())
+  key           String              @unique
+  sortOrder     Int                 @default(0)
+  starterCardId String
+  isActive      Boolean             @default(true)
+  starterCard   WordCard            @relation(fields: [starterCardId], references: [id], onDelete: Restrict)
+  translations  BoardTranslation[]
+  items         BoardItem[]
+
+  @@index([isActive, sortOrder])
+  @@index([starterCardId])
+}
+
+model BoardTranslation {
+  boardId   String
+  language  String
+  title     String
+  verified  Boolean  @default(false)
+  reviewer  String?
+  updatedAt DateTime @updatedAt
+  board     Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  lang      Language @relation(fields: [language], references: [code], onDelete: Cascade)
+
+  @@id([boardId, language])
+  @@index([language, verified])
+}
+
+model BoardItem {
+  boardId String
+  cardId  String
+  position Int
+  board   Board    @relation(fields: [boardId], references: [id], onDelete: Cascade)
+  card    WordCard @relation(fields: [cardId], references: [id], onDelete: Cascade)
+
+  @@id([boardId, cardId])
+  @@unique([boardId, position])
+  @@index([cardId])
+  @@index([boardId])
+}

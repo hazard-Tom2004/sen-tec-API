@@ -1,0 +1,22 @@
+{
+  "languages": [{ "code": "yo", "name": "Yoruba", "nativeName": "Yorùbá" }],
+  "cards": [
+    {
+      "key": "apple",
+      "category": "food",
+      "image": "media/apple.png",
+      "translations": {
+        "en": { "text": "apple", "audio": "media/apple_en.mp3", "verified": true, "reviewer": "Reviewer name" },
+        "yo": { "text": "apù", "audio": "media/apple_yo.mp3", "verified": false }
+      }
+    }
+  ],
+  "tips": [
+    {
+      "key": "visual_schedule",
+      "translations": {
+        "en": { "title": "Show the plan first", "body": "Walk through the routine cards together before you start.", "verified": true, "reviewer": "Reviewer name" }
+      }
+    }
+  ]
+}

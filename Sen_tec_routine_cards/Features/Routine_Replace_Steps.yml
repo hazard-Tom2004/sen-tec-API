@@ -1,0 +1,28 @@
+info:
+  name: Routine_Replace_Steps
+  type: http
+  seq: 17
+
+http:
+  method: PUT
+  url: "{{sent_tec}}/children/{{child_id}}/routines/{{routine_id}}/steps"
+  body:
+    type: json
+    data: |-
+      {
+        "steps": [
+          {
+            "title": "Wake up"
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

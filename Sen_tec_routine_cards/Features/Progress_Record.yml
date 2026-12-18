@@ -1,0 +1,29 @@
+info:
+  name: Progress_Record
+  type: http
+  seq: 22
+
+http:
+  method: POST
+  url: "{{sent_tec}}/children/{{child_id}}/progress"
+  body:
+    type: json
+    data: |-
+      {
+        "events": [
+          {
+            "type": "CARD_USED",
+            "cardId": "{{card_id}}"
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

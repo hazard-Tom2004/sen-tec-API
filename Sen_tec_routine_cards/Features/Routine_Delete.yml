@@ -1,0 +1,18 @@
+info:
+  name: Routine_Delete
+  type: http
+  seq: 18
+
+http:
+  method: DELETE
+  url: "{{sent_tec}}/children/{{child_id}}/routines/{{routine_id}}"
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

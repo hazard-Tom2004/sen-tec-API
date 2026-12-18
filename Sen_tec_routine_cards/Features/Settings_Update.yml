@@ -1,0 +1,25 @@
+info:
+  name: Settings_Update
+  type: http
+  seq: 8
+
+http:
+  method: PATCH
+  url: "{{sent_tec}}/children/{{child_id}}/settings"
+  body:
+    type: json
+    data: |-
+      {
+        "soundEnabled": true,
+        "soundVolume": 50
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

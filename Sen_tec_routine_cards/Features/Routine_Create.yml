@@ -1,0 +1,38 @@
+info:
+  name: Routine_Create
+  type: http
+  seq: 13
+
+http:
+  method: POST
+  url: "{{sent_tec}}/children/{{child_id}}/routines"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "My routine",
+        "daysOfWeek": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "steps": [
+          {
+            "title": "Wake up"
+          }
+        ]
+      }
+  auth:
+    type: bearer
+    token: "{{access_token}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
